@@ -1,0 +1,19 @@
+{
+  "name": "Рабочий центр",
+  "short_name": "Рабочий центр",
+  "description": "Локальное приложение для управления рабочими задачами",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111a31",
+  "theme_color": "#111a31",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
