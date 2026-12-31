@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.14 — 2026-12-31
+
+- feat: replace app icons with selected glass T artwork
+
 ## 0.3.13 — 2026-12-31
 
 - fix: add PNG app icons and repair service worker precache

@@ -1,5 +1,5 @@
 {
-  "version": "0.3.13",
+  "version": "0.3.14",
   "released_at": "2026-12-31",
-  "release_notes": "fix: add PNG app icons and repair service worker precache"
+  "release_notes": "feat: replace app icons with selected glass T artwork"
 }
