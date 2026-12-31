@@ -92,6 +92,35 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
   .nav{gap:3px;padding-left:8px;padding-right:8px}
   .nav button{min-height:41px;padding:4px 1px;font-size:10px}
 }
+
+/* Final compact navigation override: all eight labels visible without scrolling */
+@media screen and (max-width: 560px) {
+  .sidebar .nav {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 5px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 2px 10px 4px !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  .sidebar .nav button {
+    display: flex !important;
+    flex: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 6px 2px !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -99,14 +128,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
 <aside class="sidebar">
  <div class="brand">Рабочий центр<span>Личная система управления</span></div>
  <nav class="nav" id="nav">
-  <button data-page="inbox"><span class="ico">↙</span>Inbox</button>
-  <button data-page="backlog"><span class="ico">☷</span>Backlog</button>
-  <button data-page="control"><span class="ico">◷</span>Control</button>
-  <button data-page="kanban"><span class="ico">▤</span>Kanban</button>
-  <button data-page="planning"><span class="ico">▦</span>Plan</button>
-  <button data-page="reports"><span class="ico">▥</span>Review</button>
-  <button class="active" data-page="dashboard"><span class="ico">▦</span>Dash</button>
-  <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+  <button data-page="inbox">Inbox</button>
+  <button data-page="backlog">Backlog</button>
+  <button data-page="control">Control</button>
+  <button data-page="kanban">Kanban</button>
+  <button data-page="planning">Plan</button>
+  <button data-page="reports">Review</button>
+  <button class="active" data-page="dashboard">Dash</button>
+  <button data-page="settings">Settings</button>
  </nav>
  <div class="side-bottom">Локальная версия · данные хранятся на этом устройстве</div>
 </aside>
