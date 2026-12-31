@@ -260,6 +260,32 @@ html,body{min-height:100%;background:var(--bg)}
   .table-wrap{background:#151f32}
 }
 
+
+/* iOS PWA: paint the bottom system inset behind the fixed navigation.
+   The strip must not depend on the active page or its scroll height. */
+@media (max-width: 560px) {
+  body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40px;
+    background: #111a31;
+    z-index: 19;
+    pointer-events: none;
+  }
+  .sidebar {
+    z-index: 20;
+    background: #111a31;
+    padding-bottom: max(7px, env(safe-area-inset-bottom));
+  }
+  .sidebar .nav {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 </style>
 </head>
 <body>
