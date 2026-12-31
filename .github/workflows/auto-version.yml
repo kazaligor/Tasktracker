@@ -60,18 +60,15 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\ntag=v${version}\n`);
           NODE
 
-      - name: Commit version, changelog and tag
+      - name: Commit version and changelog
         env:
           VERSION: ${{ steps.version.outputs.version }}
-          TAG: ${{ steps.version.outputs.tag }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add version.json CHANGELOG.md
           git commit -m "chore(release): v${VERSION}"
-          git tag -a "${TAG}" -m "Workcenter PWA ${TAG}"
           git push origin HEAD:main
-          git push origin "${TAG}"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -87,3 +84,10 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: workcenter-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Create stable release tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git tag -a "${TAG}" -m "Workcenter PWA ${TAG}"
+          git push origin "${TAG}"
