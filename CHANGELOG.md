@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.6 — 2026-12-31
+
+- Refresh PWA cache for bottom navigation fix
+
 ## 0.3.5 — 2026-12-31
 
 - chore(release): v0.3.4
