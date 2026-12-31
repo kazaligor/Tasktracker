@@ -152,6 +152,34 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
 @media(min-width:561px){.quick-actions{bottom:calc(82px + env(safe-area-inset-bottom));right:24px}}
 @media(max-width:560px){.topbar h1{font-size:21px}.topbar{margin-bottom:12px}.quick-actions{right:13px;bottom:calc(112px + env(safe-area-inset-bottom));gap:8px}.quick-action{width:46px;height:46px}}
 
+
+/* iOS-style task sheet: fixed shell, independently scrolling form content */
+.modal{align-items:flex-end;justify-content:center;padding:0;background:rgba(12,18,34,.48);overscroll-behavior:contain;touch-action:pan-y}
+.modal-box{display:flex;flex-direction:column;width:min(720px,100%);height:min(88dvh,900px);max-height:calc(100dvh - env(safe-area-inset-top) - 8px);padding:0;overflow:hidden;border-radius:20px 20px 0 0;overscroll-behavior:contain;box-shadow:0 -8px 40px rgba(0,0,0,.18)}
+.modal-head{flex:0 0 auto;position:relative;top:auto;z-index:2;margin:0;padding:16px 16px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.modal-head:before{content:"";position:absolute;top:7px;left:50%;width:36px;height:4px;border-radius:4px;background:#d7dbe4;transform:translateX(-50%)}
+#taskForm{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}
+.modal-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 16px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
+.modal-actions{position:relative;bottom:auto;z-index:2;flex:0 0 auto;display:flex;padding:12px 16px calc(12px + env(safe-area-inset-bottom));margin:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(20,30,55,.05)}
+.modal-actions button{min-height:44px}
+body.modal-open{position:fixed;overflow:hidden;width:100%;left:0;right:0}
+@media(min-width:561px){
+ .modal{align-items:center;padding:20px}
+ .modal-box{height:min(88vh,900px);max-height:90vh;border-radius:18px}
+ .modal-head{padding-top:18px}
+ .modal-head:before{display:none}
+ .modal-scroll{padding:16px 20px 20px}
+ .modal-actions{padding:14px 20px}
+}
+@media(max-width:560px){
+ .modal{align-items:flex-end;padding:0;background:rgba(12,18,34,.5)}
+ .modal-box{width:100%;height:min(90dvh,900px);max-height:calc(100dvh - env(safe-area-inset-top) - 6px);border-radius:20px 20px 0 0;padding:0}
+ .modal-head{padding:17px 14px 12px}
+ .modal-scroll{padding:12px 13px 18px;overscroll-behavior-y:contain}
+ .modal-actions{padding:10px 13px calc(10px + env(safe-area-inset-bottom));gap:8px}
+ .modal-actions button{flex:1;min-height:46px}
+}
+
 </style>
 </head>
 <body>
@@ -235,9 +263,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
 </main>
 </div>
 
-<div class="modal" id="taskModal"><div class="modal-box">
- <div class="modal-head"><h2 id="modalTitle">Новая задача</h2><button onclick="closeModal()">✕</button></div>
+<div class="modal" id="taskModal" aria-hidden="true"><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-head"><h2 id="modalTitle">Новая задача</h2><button type="button" onclick="closeModal()" aria-label="Закрыть">✕</button></div>
  <form id="taskForm" onsubmit="saveTask(event)">
+ <div class="modal-scroll" id="modalScroll">
  <input type="hidden" id="taskId">
  <div class="form-grid">
   <div class="field wide"><label>Название задачи *</label><input id="fTitle" required maxlength="240" placeholder="Кратко: действие + ожидаемый результат"></div>
@@ -258,6 +287,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
   <div class="field"><label>Следующий контроль</label><input id="fCheck" type="date"></div>
   <div class="field"><label>Ответственный за следующий шаг</label><select id="fNext"><option>Я</option><option>Коллега</option></select></div>
   <div class="field wide"><label>Комментарий / ожидаемый результат</label><textarea id="fNotes" placeholder="Контекст, договорённости, ссылка на документ…"></textarea></div>
+ </div>
  </div>
  <div class="modal-actions"><button type="button" onclick="closeModal()">Отмена</button><button type="submit" class="primary">Сохранить задачу</button></div>
  </form>
@@ -331,9 +361,26 @@ function copyReport(){const t=$('reportText').value;navigator.clipboard?.writeTe
 function render(){renderDashboard();renderInbox();renderBacklog();renderKanban();renderPlanning();renderControl();renderReports();$('backupStatus').textContent='Автокопии в браузере: '+backups().length}
 function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dash',inbox:'Inbox',backlog:'Backlog',kanban:'Kanban',planning:'Plan',control:'Control',reports:'Review',settings:'Settings'})[page];if(page==='backlog')renderBacklog()}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
-function openTask(t=null){$('taskForm').reset();$('taskId').value=t?.id||'';$('modalTitle').textContent=t?'Редактировать задачу':'Новая задача';$('fTitle').value=t?.title||'';$('fProduct').value=t?.product||'Crypto';$('fUnit').value=t?.unit||'';$('fStream').value=t?.stream||'';$('fType').value=t?.type||'Плановая';$('fStatus').value=t?.status||'TODO';$('fDue').value=t?.due||'';$('fPriority').value=t?.priority||'auto';$('fUrgency').value=t?.urgency||'Средняя';$('fImportance').value=t?.importance||'Средняя';$('fRisk').value=t?.risk||'Низкий';$('fSize').value=t?.size||'M — несколько часов';$('fOwner').value=t?.owner||'';$('fWaiting').value=t?.waitingFor||'';$('fCheck').value=t?.checkDate||'';$('fNext').value=t?.nextOwner||'Я';$('fNotes').value=t?.notes||'';const parent=$('fParent');parent.innerHTML='<option value="">Нет — самостоятельная задача</option>'+data.tasks.filter(x=>x.id!==t?.id).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('');parent.value=t?.parentId||'';$('taskModal').classList.add('open')}
+$('taskModal').addEventListener('click',e=>{if(e.target===$('taskModal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('taskModal').classList.contains('open'))closeModal()});
+document.addEventListener('touchmove',e=>{if(!$('taskModal').classList.contains('open'))return;if(!e.target.closest('.modal-scroll'))e.preventDefault()},{passive:false});
+let modalScrollY=0;
+function lockPageForModal(){
+ modalScrollY=window.scrollY||window.pageYOffset||0;
+ document.body.style.top='-'+modalScrollY+'px';
+ document.body.classList.add('modal-open');
+}
+function unlockPageAfterModal(){
+ document.body.classList.remove('modal-open');
+ document.body.style.top='';
+ window.scrollTo(0,modalScrollY);
+}
+function openTask(t=null){
+ $('taskForm').reset();$('taskId').value=t?.id||'';$('modalTitle').textContent=t?'Редактировать задачу':'Новая задача';$('fTitle').value=t?.title||'';$('fProduct').value=t?.product||'Crypto';$('fUnit').value=t?.unit||'';$('fStream').value=t?.stream||'';$('fType').value=t?.type||'Плановая';$('fStatus').value=t?.status||'TODO';$('fDue').value=t?.due||'';$('fPriority').value=t?.priority||'auto';$('fUrgency').value=t?.urgency||'Средняя';$('fImportance').value=t?.importance||'Средняя';$('fRisk').value=t?.risk||'Низкий';$('fSize').value=t?.size||'M — несколько часов';$('fOwner').value=t?.owner||'';$('fWaiting').value=t?.waitingFor||'';$('fCheck').value=t?.checkDate||'';$('fNext').value=t?.nextOwner||'Я';$('fNotes').value=t?.notes||'';const parent=$('fParent');parent.innerHTML='<option value="">Нет — самостоятельная задача</option>'+data.tasks.filter(x=>x.id!==t?.id).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('');parent.value=t?.parentId||'';
+ const modal=$('taskModal');if(!modal.classList.contains('open'))lockPageForModal();modal.classList.add('open');modal.setAttribute('aria-hidden','false');$('modalScroll').scrollTop=0;setTimeout(()=>$('fTitle').focus({preventScroll:true}),80);
+}
 function editTask(id){const t=data.tasks.find(x=>x.id===id);if(t)openTask(t)}
-function closeModal(){$('taskModal').classList.remove('open')}
+function closeModal(){const modal=$('taskModal');if(!modal.classList.contains('open'))return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');unlockPageAfterModal()}
 function saveTask(e){e.preventDefault();const id=$('taskId').value;let t=data.tasks.find(x=>x.id===id);if(!t){t={id:uid(),createdAt:new Date().toISOString()};data.tasks.push(t)}const was=t.status;t.title=$('fTitle').value.trim();t.product=$('fProduct').value;t.parentId=$('fParent').value;t.unit=$('fUnit').value.trim();t.stream=$('fStream').value.trim();t.type=$('fType').value;t.status=$('fStatus').value;t.due=$('fDue').value;t.priority=$('fPriority').value;t.urgency=$('fUrgency').value;t.importance=$('fImportance').value;t.risk=$('fRisk').value;t.size=$('fSize').value;t.owner=$('fOwner').value.trim();t.waitingFor=$('fWaiting').value.trim();t.checkDate=$('fCheck').value;t.nextOwner=$('fNext').value;t.notes=$('fNotes').value.trim();if(t.status==='DONE'&&was!=='DONE')t.completedAt=new Date().toISOString();if(t.status!=='DONE')t.completedAt=null;save();closeModal();render()}
 function addInbox(){const title=$('inboxTitle').value.trim();if(!title)return;data.tasks.push({id:uid(),title,product:$('inboxProduct').value,status:'Inbox',type:'Входящая / почта',priority:'auto',urgency:'Средняя',importance:'Средняя',risk:'Низкий',size:'S — до 1 часа',createdAt:new Date().toISOString()});$('inboxTitle').value='';save();render()}
 function quickAdd(){const title=prompt('Коротко запиши задачу:');if(!title?.trim())return;data.tasks.push({id:uid(),title:title.trim(),product:'Общее',status:'Inbox',type:'Входящая / почта',priority:'auto',urgency:'Средняя',importance:'Средняя',risk:'Низкий',size:'S — до 1 часа',createdAt:new Date().toISOString()});save();render()}
