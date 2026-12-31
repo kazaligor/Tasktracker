@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.5 — 2026-12-31
+
+- chore(release): v0.3.4
+
 ## 0.3.4 — 2026-12-31
 
 - Refresh PWA cache for iOS appearance fixes
