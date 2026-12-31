@@ -1,5 +1,5 @@
 {
-  "version": "0.3.11",
+  "version": "0.3.12",
   "released_at": "2026-12-31",
-  "release_notes": "fix: reduce mobile bottom navigation gap"
+  "release_notes": "feat: replace app icon with liquid glass T"
 }
