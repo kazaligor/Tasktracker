@@ -1,9 +1,5 @@
 # История изменений
 
-## 0.3.8 — 2026-12-31
-
-- fix: repair release workflow and refresh PWA cache
-
 ## 0.3.7 — 2026-12-31
 
 - chore(release): v0.3.6

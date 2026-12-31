@@ -261,28 +261,22 @@ html,body{min-height:100%;background:var(--bg)}
 }
 
 
-/* Mobile bottom navigation backing: apply regardless of display-mode.
-   iOS Home Screen web apps do not consistently match the standalone media query. */
+/* iPhone PWA: keep the navigation surface itself extended through
+   the home-indicator area. Do not rely on a separate body overlay or
+   env(safe-area-inset-bottom), which can differ in installed web apps. */
 @media (max-width:560px) {
-  body::after {
-    content:"";
-    position:fixed;
-    left:0;
-    right:0;
-    bottom:0;
-    height:max(40px, env(safe-area-inset-bottom));
-    background:#111a31;
-    z-index:19;
-    pointer-events:none;
-  }
   .sidebar {
     position:fixed;
     left:0;
     right:0;
     bottom:0;
     z-index:20;
+    box-sizing:border-box;
+    padding-bottom:calc(7px + max(34px, env(safe-area-inset-bottom)));
     background:#111a31;
   }
+  .sidebar::after { content:none !important; }
+  body::after { content:none !important; }
 }
 
 </style>
@@ -535,7 +529,7 @@ load();render();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => {
+    navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(reg => reg.update()).catch(err => {
       console.warn('Не удалось зарегистрировать офлайн-режим:', err);
     });
   });

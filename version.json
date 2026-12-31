@@ -1,5 +1,5 @@
 {
-  "version": "0.3.8",
+  "version": "0.3.7",
   "released_at": "2026-12-31",
-  "release_notes": "fix: repair release workflow and refresh PWA cache"
+  "release_notes": "chore(release): v0.3.6"
 }
