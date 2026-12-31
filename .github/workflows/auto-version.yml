@@ -95,7 +95,6 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
 
       - name: Create immutable release tag
         env:
