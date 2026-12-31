@@ -377,7 +377,7 @@ function unlockPageAfterModal(){
 }
 function openTask(t=null){
  $('taskForm').reset();$('taskId').value=t?.id||'';$('modalTitle').textContent=t?'Редактировать задачу':'Новая задача';$('fTitle').value=t?.title||'';$('fProduct').value=t?.product||'Crypto';$('fUnit').value=t?.unit||'';$('fStream').value=t?.stream||'';$('fType').value=t?.type||'Плановая';$('fStatus').value=t?.status||'TODO';$('fDue').value=t?.due||'';$('fPriority').value=t?.priority||'auto';$('fUrgency').value=t?.urgency||'Средняя';$('fImportance').value=t?.importance||'Средняя';$('fRisk').value=t?.risk||'Низкий';$('fSize').value=t?.size||'M — несколько часов';$('fOwner').value=t?.owner||'';$('fWaiting').value=t?.waitingFor||'';$('fCheck').value=t?.checkDate||'';$('fNext').value=t?.nextOwner||'Я';$('fNotes').value=t?.notes||'';const parent=$('fParent');parent.innerHTML='<option value="">Нет — самостоятельная задача</option>'+data.tasks.filter(x=>x.id!==t?.id).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('');parent.value=t?.parentId||'';
- const modal=$('taskModal');if(!modal.classList.contains('open'))lockPageForModal();modal.classList.add('open');modal.setAttribute('aria-hidden','false');$('modalScroll').scrollTop=0;setTimeout(()=>$('fTitle').focus({preventScroll:true}),80);
+ const modal=$('taskModal');if(!modal.classList.contains('open'))lockPageForModal();modal.classList.add('open');modal.setAttribute('aria-hidden','false');$('modalScroll').scrollTop=0;
 }
 function editTask(id){const t=data.tasks.find(x=>x.id===id);if(t)openTask(t)}
 function closeModal(){const modal=$('taskModal');if(!modal.classList.contains('open'))return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');unlockPageAfterModal()}
