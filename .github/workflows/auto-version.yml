@@ -90,8 +90,8 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
-  echo "Tag ${TAG} already exists; keeping the existing stable tag."
-else
-  git tag -a "${TAG}" -m "Workcenter PWA ${TAG}"
-  git push origin "${TAG}"
-fi
+            echo "Tag ${TAG} already exists; keeping the existing stable tag."
+          else
+            git tag -a "${TAG}" -m "Workcenter PWA ${TAG}"
+            git push origin "${TAG}"
+          fi
