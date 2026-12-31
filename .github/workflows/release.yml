@@ -59,7 +59,7 @@ jobs:
           const notes = process.env.NOTES.trim();
           if (!notes) throw new Error('Release notes cannot be empty');
           fs.writeFileSync('version.json', JSON.stringify({version, released_at: date, release_notes: notes}, null, 2) + '\n');
-          const entry = `## ${version} — ${date}\n\n${notes.split(/\r?\n/).filter(Boolean).map(line => '- ' + line.replace(/^[-*]\\s*/, '')).join('\n')}\n\n`;
+          const entry = `## ${version} — ${date}\n\n${notes.split(/\r?\n/).filter(Boolean).map(line => '- ' + line.replace(/^[-*]\s*/, '')).join('\n')}\n\n`;
           const changelog = fs.readFileSync('CHANGELOG.md', 'utf8');
           fs.writeFileSync('CHANGELOG.md', changelog.replace('# История изменений\n\n', '# История изменений\n\n' + entry));
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\ntag=v${version}\n`);
