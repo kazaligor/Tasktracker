@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.9 — 2026-12-31
+
+- Исправлено отображение текущей версии при недоступности version.json.
+
 ## 0.3.8 — 2026-12-31
 
 - fix: extend iPhone PWA navigation through home indicator area
