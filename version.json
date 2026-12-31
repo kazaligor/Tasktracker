@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "released_at": "2026-12-31",
-  "release_notes": "Карточка задачи переработана для iPhone; добавлена история версий внутри приложения."
+  "release_notes": "Route automatic deployments through versioned release workflow"
 }
