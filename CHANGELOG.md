@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.13 — 2026-12-31
+
+- fix: add PNG app icons and repair service worker precache
+
 ## 0.3.12 — 2026-12-31
 
 - fix: remove empty Pages deploy inputs

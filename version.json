@@ -1,5 +1,5 @@
 {
-  "version": "0.3.12",
+  "version": "0.3.13",
   "released_at": "2026-12-31",
-  "release_notes": "fix: remove empty Pages deploy inputs"
+  "release_notes": "fix: add PNG app icons and repair service worker precache"
 }
