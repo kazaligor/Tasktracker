@@ -1,4 +1,4 @@
-const CACHE_NAME = "workcenter-pwa-v17";
+const CACHE_NAME = "workcenter-pwa-v18";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icons/icon.svg", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png", "./CHANGELOG.md"];
 
 self.addEventListener("install", event => {
