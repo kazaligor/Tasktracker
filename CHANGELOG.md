@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.15 — 2026-12-31
+
+- fix: refresh PWA cache for new app icon
+
 ## 0.3.14 — 2026-12-31
 
 - feat: replace app icons with selected glass T artwork
