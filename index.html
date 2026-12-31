@@ -342,6 +342,19 @@ function suggestWeek(){const a=data.tasks.filter(t=>active(t)&&!t.due&&(priority
 load();render();
 </script>
 <script>
+(async()=>{
+  try {
+    const response=await fetch('./version.json',{cache:'no-store'});
+    if(!response.ok) return;
+    const info=await response.json();
+    const label='Версия '+info.version;
+    document.querySelectorAll('.app-version').forEach(el=>el.textContent=label);
+  } catch(error) {
+    console.warn('Не удалось загрузить номер версии:',error);
+  }
+})();
+</script>
+<script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(err => {
