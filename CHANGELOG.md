@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.4 — 2026-12-31
+
+- Refresh PWA cache for iOS appearance fixes
+
 ## 0.3.3 — 2026-12-31
 
 - Add custom iOS home screen app icon
