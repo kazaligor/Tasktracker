@@ -1,5 +1,5 @@
 {
   "version": "0.3.1",
   "released_at": "2026-12-31",
-  "release_notes": "Route automatic deployments through versioned release workflow"
+  "release_notes": "Настроена автоматическая публикация приложения с повышением PATCH-версии и обновлением истории изменений."
 }
