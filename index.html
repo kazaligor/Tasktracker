@@ -128,13 +128,13 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
 <aside class="sidebar">
  <div class="brand"><span>Версия 0.2.0</span></div>
  <nav class="nav" id="nav">
-  <button data-page="inbox">Inbox</button>
+  <button class="active" data-page="inbox">Inbox</button>
   <button data-page="backlog">Backlog</button>
   <button data-page="control">Control</button>
   <button data-page="kanban">Kanban</button>
   <button data-page="planning">Plan</button>
   <button data-page="reports">Review</button>
-  <button class="active" data-page="dashboard">Dash</button>
+  <button data-page="dashboard">Dash</button>
   <button data-page="settings">Settings</button>
  </nav>
  <div class="side-bottom">Локальная версия · данные хранятся на этом устройстве</div>
@@ -142,7 +142,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
 <main class="main">
  <header class="topbar"><h1 id="pageTitle">Dashboard</h1><div class="top-actions"><button onclick="openTask()">＋ Новая задача</button><button class="primary" onclick="quickAdd()">Быстрая запись</button></div></header>
 
- <section class="page active" id="dashboard">
+ <section class="page" id="dashboard">
   <div class="grid stats" id="stats"></div>
   <div class="grid two">
    <div class="card"><div class="section-head"><h2>Фокус на сегодня</h2><button class="small" onclick="go('planning')">План недели</button></div><div class="list" id="todayList"></div></div>
@@ -152,7 +152,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid
   </div>
  </section>
 
- <section class="page" id="inbox">
+ <section class="page active" id="inbox">
   <div class="card">
    <div class="section-head"><h2>Быстро зафиксировать входящую задачу</h2><span class="muted">Без классификации — разберёшь позже</span></div>
    <div class="toolbar"><input id="inboxTitle" placeholder="Что нужно сделать? (Enter — добавить)" style="flex:1;max-width:none"><select id="inboxProduct"><option>Crypto</option><option>Stable</option><option>Общее</option></select><button class="primary" onclick="addInbox()">Добавить</button></div>
@@ -300,6 +300,26 @@ function copyReport(){const t=$('reportText').value;navigator.clipboard?.writeTe
 function render(){renderDashboard();renderInbox();renderBacklog();renderKanban();renderPlanning();renderControl();renderReports();$('backupStatus').textContent='Автокопии в браузере: '+backups().length}
 function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dash',inbox:'Inbox',backlog:'Backlog',kanban:'Kanban',planning:'Plan',control:'Control',reports:'Review',settings:'Settings'})[page];if(page==='backlog')renderBacklog()}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+const swipePages=['inbox','backlog','control','kanban','planning','reports','dashboard','settings'];
+let swipeStart=null;
+const swipeSurface=$('.main');
+swipeSurface.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1){swipeStart=null;return}
+ const target=e.target;
+ if(target.closest('input,select,textarea,button,a,.modal,.kanban,.table-wrap,.week,.planning-days,[data-no-swipe]')){swipeStart=null;return}
+ swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+swipeSurface.addEventListener('touchend',e=>{
+ if(!swipeStart||e.changedTouches.length!==1){swipeStart=null;return}
+ const dx=e.changedTouches[0].clientX-swipeStart.x;
+ const dy=e.changedTouches[0].clientY-swipeStart.y;
+ swipeStart=null;
+ if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.25)return;
+ const current=swipePages.findIndex(page=>document.getElementById(page)?.classList.contains('active'));
+ const next=current+(dx<0?1:-1);
+ if(current>=0&&next>=0&&next<swipePages.length)go(swipePages[next]);
+},{passive:true});
+
 function openTask(t=null){$('taskForm').reset();$('taskId').value=t?.id||'';$('modalTitle').textContent=t?'Редактировать задачу':'Новая задача';$('fTitle').value=t?.title||'';$('fProduct').value=t?.product||'Crypto';$('fUnit').value=t?.unit||'';$('fStream').value=t?.stream||'';$('fType').value=t?.type||'Плановая';$('fStatus').value=t?.status||'TODO';$('fDue').value=t?.due||'';$('fPriority').value=t?.priority||'auto';$('fUrgency').value=t?.urgency||'Средняя';$('fImportance').value=t?.importance||'Средняя';$('fRisk').value=t?.risk||'Низкий';$('fSize').value=t?.size||'M — несколько часов';$('fOwner').value=t?.owner||'';$('fWaiting').value=t?.waitingFor||'';$('fCheck').value=t?.checkDate||'';$('fNext').value=t?.nextOwner||'Я';$('fNotes').value=t?.notes||'';const parent=$('fParent');parent.innerHTML='<option value="">Нет — самостоятельная задача</option>'+data.tasks.filter(x=>x.id!==t?.id).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('');parent.value=t?.parentId||'';$('taskModal').classList.add('open')}
 function editTask(id){const t=data.tasks.find(x=>x.id===id);if(t)openTask(t)}
 function closeModal(){$('taskModal').classList.remove('open')}
