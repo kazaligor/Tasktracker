@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.11 — 2026-12-31
+
+- fix: reduce mobile bottom navigation gap
+
 ## 0.3.10 — 2026-12-31
 
 - fix: correct release metadata and tag outputs
