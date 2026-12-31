@@ -180,12 +180,38 @@ body.modal-open{position:fixed;overflow:hidden;width:100%;left:0;right:0}
  .modal-actions button{flex:1;min-height:46px}
 }
 
+
+/* Version button and release history */
+.topbar{flex-direction:row;align-items:center;justify-content:space-between}
+.page-heading{display:flex;align-items:center;min-width:0}
+.version-button{flex:0 0 auto;border:1px solid #d9e0f5;background:#eef1ff;color:#344bc1;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:750;letter-spacing:.02em;min-height:36px}
+.version-button:active{transform:scale(.97)}
+.release-card{max-width:900px;margin:0 auto}
+.release-subtitle{font-size:12px;margin-top:4px}
+.release-nav{display:flex;flex-wrap:wrap;gap:7px;padding:12px 0 16px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.release-nav-item{font-size:12px;padding:7px 11px;background:#f5f6fb;border-color:#e2e6f0;color:#3e4a66}
+.release-entry{padding:18px 2px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.release-entry:last-child{border-bottom:0}
+.release-entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.release-entry h3{margin:0;font-size:17px}
+.release-entry-head .muted{font-size:12px;white-space:nowrap}
+.release-entry ul{margin:10px 0 0;padding-left:20px;color:#465066}
+.release-entry li{margin:6px 0;line-height:1.5}
+@media(max-width:560px){
+ .topbar{flex-direction:row;align-items:center;justify-content:space-between}
+ .topbar h1{font-size:21px}
+ .version-button{padding:8px 11px;min-height:36px}
+ .release-card{padding:13px}
+ .release-entry-head{align-items:flex-start;flex-direction:column;gap:4px}
+ .release-entry h3{font-size:16px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><span>Версия 0.2.0</span></div>
+ <div class="brand">Рабочий центр</div>
  <nav class="nav" id="nav">
   <button class="active" data-page="inbox">Inbox</button>
   <button data-page="backlog">Backlog</button>
@@ -199,7 +225,7 @@ body.modal-open{position:fixed;overflow:hidden;width:100%;left:0;right:0}
  <div class="side-bottom">Локальная версия · данные хранятся на этом устройстве</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="page-heading"><h1 id="pageTitle">Inbox</h1><span class="app-version">Версия 0.2.0</span></div></header>
+ <header class="topbar"><div class="page-heading"><h1 id="pageTitle">Inbox</h1></div><button id="versionButton" class="version-button" type="button" onclick="go('releases')" aria-label="Открыть историю версий">v0.3.0</button></header>
 
  <section class="page" id="dashboard">
   <div class="grid stats" id="stats"></div>
@@ -259,6 +285,13 @@ body.modal-open{position:fixed;overflow:hidden;width:100%;left:0;right:0}
   <div class="card" style="margin-top:14px"><h2 style="font-size:16px;margin-top:0">Справочники</h2><div class="muted">В первой версии доступны три продукта: Crypto, Stable и Общее. Стрим, подразделение и исполнителей можно свободно указывать в карточке задачи.</div></div>
   <div class="card" style="margin-top:14px"><h2 style="font-size:16px;margin-top:0">Как устроено сохранение</h2><ul class="muted"><li>Автосохранение в браузере происходит после каждого изменения.</li><li>Создаётся история последних 30 локальных резервных копий.</li><li>Подключённый JSON-файл обновляется автоматически только если браузер поддерживает File System Access API и пользователь выдал разрешение.</li><li>Для корпоративного браузера без такой поддержки регулярно используй «Экспорт JSON».</li><li>Не храни в файле пароли, ключи, клиентские персональные данные или иную информацию, запрещённую политиками внутреннего контура.</li></ul></div>
  </section>
+  <section class="page" id="releases">
+   <div class="card release-card">
+    <div class="section-head"><div><h2>История версий</h2><div class="muted release-subtitle">Изменения и стабильные версии приложения</div></div><button class="small" type="button" onclick="go('inbox')">К задачам</button></div>
+    <div class="release-nav" id="releaseNav" aria-label="Навигация по версиям"></div>
+    <div class="release-list" id="releaseList"><div class="empty">Загружаю историю изменений…</div></div>
+   </div>
+  </section>
  <div class="muted" style="font-size:11px;margin-top:22px" id="saveState">Изменения сохраняются локально</div>
 </main>
 </div>
@@ -359,7 +392,26 @@ function renderControl(){let a=data.tasks.filter(t=>active(t)&&(t.status==='WAIT
 function renderReports(){const ts=data.tasks,done=ts.filter(t=>t.status==='DONE'),weekAgo=new Date();weekAgo.setDate(weekAgo.getDate()-7);const recent=done.filter(t=>t.completedAt&&new Date(t.completedAt)>=weekAgo);$('reportStats').innerHTML=[['Всего задач',ts.length],['Завершено всего',done.length],['Завершено за 7 дней',recent.length],['Активно',ts.filter(active).length]].map(x=>`<div class="card"><div class="stat-label">${x[0]}</div><div class="stat-value">${x[1]}</div></div>`).join('');$('doneByProduct').innerHTML=['Crypto','Stable','Общее'].map(p=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${p}</b><span style="float:right">${done.filter(t=>t.product===p).length} завершено</span></div>`).join('');$('statusBreakdown').innerHTML=['Inbox','TODO','DOING','WAITING','DONE'].map(s=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)">${s}<b style="float:right">${ts.filter(t=>t.status===s).length}</b></div>`).join('');$('reportText').value=`ЕЖЕНЕДЕЛЬНЫЙ СТАТУС\\n\\nЗавершено всего: ${done.length}\\nАктивных задач: ${ts.filter(active).length}\\nПросрочено: ${ts.filter(t=>active(t)&&t.due&&t.due<today()).length}\\n\\nЗАВЕРШЕНО ПО ПРОДУКТАМ\\nCrypto: ${done.filter(t=>t.product==='Crypto').length}\\nStable: ${done.filter(t=>t.product==='Stable').length}\\nОбщее: ${done.filter(t=>t.product==='Общее').length}\\n\\nТРЕБУЮТ КОНТРОЛЯ\\n${ts.filter(t=>active(t)&&(t.status==='WAITING'||t.waitingFor)).map(t=>'• '+t.title+' — '+(t.waitingFor||'ожидание')).join('\\n')||'Нет'}\\n\\nПЛАН / АКТИВНЫЕ P1\\n${ts.filter(t=>active(t)&&priority(t)==='P1').map(t=>'• '+t.title+' ['+t.product+']').join('\\n')||'Нет'}`}
 function copyReport(){const t=$('reportText').value;navigator.clipboard?.writeText(t).then(()=>alert('Отчёт скопирован')).catch(()=>{ $('reportText').select();document.execCommand('copy');alert('Отчёт скопирован')})}
 function render(){renderDashboard();renderInbox();renderBacklog();renderKanban();renderPlanning();renderControl();renderReports();$('backupStatus').textContent='Автокопии в браузере: '+backups().length}
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dash',inbox:'Inbox',backlog:'Backlog',kanban:'Kanban',planning:'Plan',control:'Control',reports:'Review',settings:'Settings'})[page];if(page==='backlog')renderBacklog()}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dash',inbox:'Inbox',backlog:'Backlog',kanban:'Kanban',planning:'Plan',control:'Control',reports:'Review',settings:'Settings',releases:'История версий'})[page]||'Inbox';if(page==='backlog')renderBacklog();if(page==='releases')renderReleaseNotes()}
+
+async function renderReleaseNotes(){
+ const list=$('releaseList'),nav=$('releaseNav');
+ try{
+  const response=await fetch('./CHANGELOG.md',{cache:'no-store'});
+  if(!response.ok)throw new Error('Не удалось получить историю версий');
+  const raw=await response.text();
+  const sections=raw.split(/^## /m).slice(1).map(block=>{
+   const lines=block.trim().split(/\r?\n/),head=lines.shift()||'',parts=head.split(' — ');
+   const version=parts.shift().trim(),date=parts.join(' — ').trim();
+   const notes=lines.map(line=>line.trim()).filter(line=>line&&line!=='---').map(line=>line.replace(/^[-*]\s*/, '').replace(/^\s+/, ''));
+   return {version,date,notes};
+  }).filter(x=>x.version);
+  nav.innerHTML=sections.map(x=>{const slug='release-'+x.version.replace(/[^a-zA-Z0-9]+/g,'-');return '<button type="button" class="release-nav-item" onclick="scrollToRelease(\''+slug+'\')">v'+esc(x.version)+'</button>'}).join('');
+  list.innerHTML=sections.map(x=>{const slug='release-'+x.version.replace(/[^a-zA-Z0-9]+/g,'-');return '<article class="release-entry" id="'+slug+'"><div class="release-entry-head"><h3>Версия '+esc(x.version)+'</h3><span class="muted">'+esc(x.date)+'</span></div><ul>'+x.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></article>'}).join('')||'<div class="empty">История изменений пока пуста.</div>';
+ }catch(error){list.innerHTML='<div class="empty">Не удалось загрузить историю версий. Проверь подключение к интернету.</div>';nav.innerHTML=''}
+}
+function scrollToRelease(id){const target=$(id);if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
+
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
 $('taskModal').addEventListener('click',e=>{if(e.target===$('taskModal'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('taskModal').classList.contains('open'))closeModal()});
@@ -394,8 +446,8 @@ load();render();
     const response=await fetch('./version.json',{cache:'no-store'});
     if(!response.ok) return;
     const info=await response.json();
-    const label='Версия '+info.version;
-    document.querySelectorAll('.app-version').forEach(el=>el.textContent=label);
+    const button=document.getElementById('versionButton');
+    if(button)button.textContent='v'+info.version;
   } catch(error) {
     console.warn('Не удалось загрузить номер версии:',error);
   }
