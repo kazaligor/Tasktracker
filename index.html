@@ -261,9 +261,26 @@ html,body{min-height:100%;background:var(--bg)}
 }
 
 
-/* iOS PWA: the root canvas remains the navigation color in the
-   bottom safe-area region, even when the visible page viewport is shorter. */
-html{background:#111a31}
+/* iOS Home Screen standalone: cover the bottom system inset independently
+   of the page's scroll height. Keep the navigation above this backing layer. */
+@media (display-mode: standalone) and (max-width:560px) {
+  body::after {
+    content:"";
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    height:max(40px, env(safe-area-inset-bottom));
+    background:#111a31;
+    z-index:999;
+    pointer-events:none;
+  }
+  .sidebar {
+    z-index:1000;
+    bottom:0;
+    background:#111a31;
+  }
+}
 
 </style>
 </head>
