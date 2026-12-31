@@ -12,7 +12,6 @@ permissions:
   pages: write
   id-token: write
 
-# One release at a time. Never cancel an active release.
 concurrency:
   group: workcenter-release-main
   cancel-in-progress: false
@@ -47,7 +46,6 @@ jobs:
             throw new Error('version.json must contain SemVer X.Y.Z');
           }
 
-          // A tag is the immutable release record. Never reuse an existing tag.
           let version;
           let tag;
           do {
@@ -63,21 +61,23 @@ jobs:
             version,
             released_at: date,
             release_notes: note
-          }, null, 2) + '\\n');
+          }, null, 2) + '\n');
 
           const changelog = fs.readFileSync('CHANGELOG.md', 'utf8');
-          const entry = `## ${version} — ${date}\\n\\n- ${note}\\n\\n`;
-          fs.writeFileSync('CHANGELOG.md', changelog.replace(
-            '# История изменений\\n\\n',
-            '# История изменений\\n\\n' + entry
-          ));
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\\ntag=${tag}\\n`);
+          const entry = `## ${version} — ${date}\n\n- ${note}\n\n`;
+          const heading = '# История изменений\n\n';
+          if (!changelog.startsWith(heading)) {
+            throw new Error('CHANGELOG.md has an unexpected header');
+          }
+          fs.writeFileSync('CHANGELOG.md', heading + entry + changelog.slice(heading.length));
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\ntag=${tag}\n`);
           NODE
 
       - name: Commit and push release metadata
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          test -n "$VERSION"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add version.json CHANGELOG.md
@@ -103,5 +103,6 @@ jobs:
         env:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          git tag -a "${TAG}" -m "Workcenter PWA ${TAG}"
-          git push origin "${TAG}"
+          test -n "$TAG"
+          git tag -a "$TAG" -m "Workcenter PWA $TAG"
+          git push origin "$TAG"
