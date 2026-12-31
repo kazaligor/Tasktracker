@@ -1,9 +1,5 @@
 # История изменений
 
-## 0.3.8 — 2026-12-31
-
-- fix: paint standalone iOS bottom safe area
-
 ## 0.3.7 — 2026-12-31
 
 - chore(release): v0.3.6
