@@ -1,5 +1,5 @@
 {
-  "version": "0.3.8",
+  "version": "0.3.9",
   "released_at": "2026-12-31",
-  "release_notes": "fix: extend iPhone PWA navigation through home indicator area"
-}
+  "release_notes": "fix: show current version when version endpoint is unavailable"
+}\n
