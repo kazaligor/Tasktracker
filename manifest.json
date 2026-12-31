@@ -9,11 +9,7 @@
   "background_color": "#111a31",
   "theme_color": "#111a31",
   "icons": [
-    {
-      "src": "./icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    {"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
+    {"src":"./icons/apple-touch-icon.png","sizes":"180x180","type":"image/png","purpose":"any"}
   ]
 }

@@ -1,5 +1,5 @@
-const CACHE_NAME = "workcenter-pwa-v6";
-const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icons/icon.svg", "./CHANGELOG.md"];
+const CACHE_NAME = "workcenter-pwa-v7";
+const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icons/icon.svg", "./icons/apple-touch-icon.png", "./CHANGELOG.md"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
