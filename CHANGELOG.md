@@ -1,5 +1,9 @@
 # История изменений
 
+## 0.3.12 — 2026-12-31
+
+- fix: remove empty Pages deploy inputs
+
 ## 0.3.11 — 2026-12-31
 
 - fix: reduce mobile bottom navigation gap
