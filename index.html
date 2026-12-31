@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111a31">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Рабочий центр">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -204,6 +206,58 @@ body.modal-open{position:fixed;overflow:hidden;width:100%;left:0;right:0}
  .release-card{padding:13px}
  .release-entry-head{align-items:flex-start;flex-direction:column;gap:4px}
  .release-entry h3{font-size:16px}
+}
+
+
+/* iOS Home Screen PWA and system appearance */
+html,body{min-height:100%;background:var(--bg)}
+@media (display-mode:standalone){
+  .main{padding-top:calc(14px + env(safe-area-inset-top))}
+  @media(max-width:560px){.main{padding-top:calc(14px + env(safe-area-inset-top))}}
+}
+@media(max-width:560px){
+  .sidebar{bottom:0;padding-bottom:calc(7px + env(safe-area-inset-bottom));background:#111a31}
+  .sidebar:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:calc(-1 * env(safe-area-inset-bottom));height:env(safe-area-inset-bottom);background:#111a31}
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0b1220;--panel:#151f32;--text:#edf2ff;--muted:#9aa8c2;
+    --line:#29364d;--accent:#7188ff;--accent2:#202b4a;
+    --red:#ff7777;--amber:#f2bd66;--green:#63c99a;
+    --shadow:0 8px 28px rgba(0,0,0,.22)
+  }
+  html,body{background:var(--bg);color:var(--text)}
+  button{background:#1b2740;color:var(--text);border-color:var(--line)}
+  button:hover{background:#263451;border-color:#53658a}
+  .primary,.quick-action-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .card,.task,.day,.planning-week,.table-wrap{background:var(--panel);color:var(--text);border-color:var(--line)}
+  .task{background:#18243a}
+  .lane{background:#111c30}
+  .field input,.field select,.field textarea,.toolbar input,.toolbar select{background:#101a2d;color:var(--text);border-color:var(--line)}
+  .data-table th{background:#1b2740;color:var(--muted)}
+  .data-table td{border-color:var(--line)}
+  .pill{background:#29364d;color:#d5def0}
+  .p1{background:#482a35;color:#ffaaaa}.p2{background:#463722;color:#ffd18a}.p3{background:#203b5b;color:#a8ceff}
+  .notice{background:#1b2b4a;border-color:#344b78;color:#c6d5ff}
+  .planning-range button,.release-nav-item{background:#1b2740;color:#dce5fa;border-color:var(--line)}
+  .planning-range button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .planning-task{background:#202d45;color:var(--text)}
+  .planning-day{border-color:var(--line)}
+  .planning-week[open] summary{border-color:var(--line)}
+  .release-entry{border-color:var(--line)}
+  .release-entry ul{color:#c2cce0}
+  .version-button{background:#202b4a;color:#cbd5ff;border-color:#3a4b7c}
+  .modal-box,.modal-head,.modal-actions{background:#151f32;color:var(--text)}
+  .modal-head,.modal-actions{border-color:var(--line)}
+  .modal-head:before{background:#53617a}
+  .modal-actions{box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+  .quick-action{background:#1b2740;color:#edf2ff;border-color:#394966}
+  .empty{border-color:#394966;color:var(--muted)}
+  .topbar h1,.section-head h2,.release-entry h3{color:var(--text)}
+  .planning-week{background:#151f32}
+  .planning-week summary:after{color:var(--muted)}
+  .table-wrap{background:#151f32}
 }
 
 </style>
