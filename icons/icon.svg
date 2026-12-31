@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#087bff"/><stop offset=".48" stop-color="#07165a"/><stop offset="1" stop-color="#5724ef"/></linearGradient><linearGradient id="lines" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#19d8ff"/><stop offset="1" stop-color="#7947ff"/></linearGradient></defs>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#03113d"/><stop offset=".52" stop-color="#071a75"/><stop offset="1" stop-color="#16004e"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bffaff" stop-opacity=".92"/><stop offset=".34" stop-color="#42baff" stop-opacity=".48"/><stop offset=".68" stop-color="#7772ff" stop-opacity=".58"/><stop offset="1" stop-color="#f2a6ff" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9dfaff"/><stop offset=".48" stop-color="#6bcbff"/><stop offset="1" stop-color="#e4a4ff"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
 <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<path d="M0 92Q200 0 512 20V0H0Z" fill="#fff" opacity=".045"/>
-<g fill="none" stroke="url(#lines)" stroke-width="31" stroke-linecap="round"><path d="M75 183h135"/><path d="M58 242h150"/><path d="M75 301h135"/></g>
-<rect x="166" y="106" width="286" height="300" rx="43" fill="#07134a" stroke="#fff" stroke-width="25"/>
-<path d="m226 252 54 56 112-120" fill="none" stroke="#fff" stroke-width="39" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 202 C92 119 144 77 236 77 H421" fill="none" stroke="#1b9cff" stroke-opacity=".22" stroke-width="42" filter="url(#shadow)"/>
+<g filter="url(#glow)" stroke-linejoin="round">
+ <path d="M130 221 C130 159 174 124 241 124 H397 C376 156 350 171 316 174 C276 178 249 158 214 159 C177 160 153 184 130 221Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="4"/>
+ <path d="M130 221 C158 195 187 190 220 197 C251 204 275 222 313 222 C349 222 378 204 397 174 C392 223 365 250 320 259 C282 267 249 251 216 244 C177 236 149 247 130 276 C116 259 117 239 130 221Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="3.5"/>
+ <path d="M220 197 C249 204 275 222 313 222 C307 258 299 294 299 340 V399 C299 439 278 462 236 478 C228 441 224 408 224 374 C224 326 236 281 254 246 C244 226 232 210 220 197Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="4"/>
+ <path d="M236 478 C218 460 211 437 214 406 C219 348 239 292 267 253" fill="none" stroke="#c7faff" stroke-opacity=".8" stroke-width="3"/>
+ <path d="M137 218 C160 174 192 153 235 151" fill="none" stroke="#e0ffff" stroke-opacity=".8" stroke-width="3"/>
+</g>
+<rect x="1.5" y="1.5" width="509" height="509" rx="110.5" fill="none" stroke="#80cfff" stroke-opacity=".16" stroke-width="3"/>
 </svg>
